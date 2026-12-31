@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="data.js" defer></script>
 <script src="app.js" defer></script>
+<script src="jai.js" defer></script>
 </head>
 <body>
 
@@ -25,6 +26,7 @@
       <a href="#materials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3L20 7V17L12 21L4 17V7ZM4 7L12 11L20 7M12 11V21"/></svg>Materials</a>
       <a href="#fasteners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12"/></svg>Fasteners</a>
       <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6L5 8L8 4M11 6H21M3 13L5 15L8 11M11 13H21M11 20H21M4 20H7"/></svg>Projects</a>
+      <a href="#jai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5H20V16H12L7 20V16H4ZM9 9V12M12 8V13M15 9V12"/></svg>J.A.I</a>
     </nav>
   </div>
 </header>
@@ -261,9 +263,61 @@
   </section>
 </div>
 
+<!-- ==================== 6. J.A.I ==================== -->
+<div class="tab" id="jai">
+  <section class="tool" id="assistant">
+    <div class="jai-top">
+      <h2>J.A.I</h2>
+      <button type="button" class="jai-icon" data-jai="mute" aria-label="Mute voice replies" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V15H8L13 19V5L8 9Z"/><path class="on" d="M16 9A4 4 0 0 1 16 15M18.5 6.5A8 8 0 0 1 18.5 17.5"/><path class="off" d="M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5"/></svg></button>
+      <button type="button" class="jai-icon" id="jai-gear" aria-label="J.A.I Settings" aria-expanded="false" aria-controls="jai-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18.4 10.5L21.1 10.6L21.1 13.4L18.4 13.5L17.6 15.5L19.4 17.4L17.4 19.4L15.5 17.6L13.5 18.4L13.4 21.1L10.6 21.1L10.5 18.4L8.5 17.6L6.6 19.4L4.6 17.4L6.4 15.5L5.6 13.5L2.9 13.4L2.9 10.6L5.6 10.5L6.4 8.5L4.6 6.6L6.6 4.6L8.5 6.4L10.5 5.6L10.6 2.9L13.4 2.9L13.5 5.6L15.5 6.4L17.4 4.6L19.4 6.6L17.6 8.5ZM15 12A3 3 0 1 1 9 12A3 3 0 1 1 15 12"/></svg></button>
+    </div>
+    <form class="panel jai-settings" id="jai-settings" hidden>
+      <h3>J.A.I Settings</h3>
+      <label>Google Gemini API key (optional)<input type="password" id="jai-key" autocomplete="off" autocapitalize="off" spellcheck="false" data-1p-ignore data-lpignore="true"></label>
+      <div class="jai-actions"><button class="primary">Save</button><button type="button" id="jai-key-clear">Clear</button></div>
+      <p id="jai-key-msg" role="status"></p>
+      <p class="note">The key stays in this browser and does not sync, so paste it separately on each device. Get a free one from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.</p>
+      <p class="note">When J.A.I uses Gemini, your question, recent messages and project names and progress go to Google. On the free tier Google may use them to improve its products. Voice input may also be processed by your browser's maker.</p>
+    </form>
+    <div class="jai-log panel" data-jai="log" role="log" aria-label="Conversation" tabindex="0"></div>
+    <p class="jai-status" data-jai="status" role="status"></p>
+    <div class="jai-chips" role="group" aria-label="Quick prompts">
+      <button type="button" data-jai="chip">Tapping drill for M8</button>
+      <button type="button" data-jai="chip">Clearance hole for M10</button>
+      <button type="button" data-jai="chip">RPM for 25mm stainless</button>
+      <button type="button" data-jai="chip">Torque for M12 grade 8.8</button>
+      <button type="button" data-jai="chip">Convert 50 Nm to foot pounds</button>
+      <button type="button" data-jai="chip">Print settings for PETG</button>
+      <button type="button" data-jai="chip">Show my projects</button>
+      <button type="button" data-jai="chip" data-fill="Add task  to HNC">Add a task to HNC</button>
+    </div>
+    <form class="jai-form" data-jai="form">
+      <button type="button" class="jai-icon jai-mic" data-jai="mic" aria-label="Speak to J.A.I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3A3 3 0 0 0 9 6V11A3 3 0 0 0 15 11V6A3 3 0 0 0 12 3ZM5 11A7 7 0 0 0 19 11M12 18V21"/></svg></button>
+      <input name="q" placeholder="Ask J.A.I" aria-label="Ask J.A.I" autocomplete="off" enterkeyhint="send" maxlength="1000">
+      <button class="jai-icon primary" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20V4M5 11L12 4L19 11"/></svg></button>
+    </form>
+  </section>
+</div>
+
 <noscript><p>This app needs JavaScript turned on.</p></noscript>
 </main>
 
 <footer>Reference values are typical starting points. Check critical dimensions and loads against the current standard or the manufacturer's data.</footer>
+
+<button type="button" id="jai-fab" aria-label="Talk to J.A.I" aria-haspopup="dialog" aria-expanded="false" aria-controls="jai-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3A3 3 0 0 0 9 6V11A3 3 0 0 0 15 11V6A3 3 0 0 0 12 3ZM5 11A7 7 0 0 0 19 11M12 18V21"/></svg></button>
+<section id="jai-drawer" role="dialog" aria-label="J.A.I voice assistant" hidden>
+  <div class="jai-top">
+    <h2>J.A.I</h2>
+    <button type="button" class="jai-icon" data-jai="mute" aria-label="Mute voice replies" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9V15H8L13 19V5L8 9Z"/><path class="on" d="M16 9A4 4 0 0 1 16 15M18.5 6.5A8 8 0 0 1 18.5 17.5"/><path class="off" d="M16.5 9.5L21.5 14.5M21.5 9.5L16.5 14.5"/></svg></button>
+    <button type="button" class="jai-icon" data-jai="close" aria-label="Close J.A.I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+  </div>
+  <div class="jai-log" data-jai="log" role="log" aria-label="Conversation" tabindex="0"></div>
+  <p class="jai-status" data-jai="status" role="status"></p>
+  <form class="jai-form" data-jai="form">
+      <button type="button" class="jai-icon jai-mic" data-jai="mic" aria-label="Speak to J.A.I"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3A3 3 0 0 0 9 6V11A3 3 0 0 0 15 11V6A3 3 0 0 0 12 3ZM5 11A7 7 0 0 0 19 11M12 18V21"/></svg></button>
+      <input name="q" placeholder="Or type here" aria-label="Ask J.A.I" autocomplete="off" enterkeyhint="send" maxlength="1000">
+      <button class="jai-icon primary" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20V4M5 11L12 4L19 11"/></svg></button>
+    </form>
+</section>
 </body>
 </html>

@@ -2,8 +2,8 @@
    When online, each file is also refreshed in the background, so an update
    you push appears the next time the app is opened. */
 const PREFIX = 'di-hub-';
-const CACHE = PREFIX + 'v1';
-const FILES = ['./', 'index.html', 'styles.css', 'data.js', 'app.js', 'manifest.json'];
+const CACHE = PREFIX + 'v2';
+const FILES = ['./', 'index.html', 'styles.css', 'data.js', 'app.js', 'jai.js', 'manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
