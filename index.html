@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DI Engineering Hub</title>
+<meta name="description" content="Workshop reference tables, calculators and project tracker.">
+<meta name="theme-color" content="#0f1412">
+<meta name="apple-mobile-web-app-title" content="DI Hub">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQMAAAAHA5RxAAAABlBMVEUfOi7FoFnXT3C5AAAAp0lEQVR42u3VMQ7DIAyFYaQMHXMEjpKjhaNxFI6QMQPCCR0r/8NrlaGS3xLpkxhwbJNSJBKJRH5INqvza1Y+fYC/D3h+gHdwIy/gFbyBH+AneAcf4KZ6cbxt82KOr+DLvLDjiXwH3+4CKZ7B17ugir8e9uXP/en6qP8ri31Cvmt9S31OcwFzRHP3xfwOcW+c4l5q4t4r2l7t4t6u2rvgviORSCQSEXMBQ/bS+sH2wn0AAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQMAAAAHA5RxAAAABlBMVEUfOi7FoFnXT3C5AAAAp0lEQVR42u3VMQ7DIAyFYaQMHXMEjpKjhaNxFI6QMQPCCR0r/8NrlaGS3xLpkxhwbJNSJBKJRH5INqvza1Y+fYC/D3h+gHdwIy/gFbyBH+AneAcf4KZ6cbxt82KOr+DLvLDjiXwH3+4CKZ7B17ugir8e9uXP/en6qP8ri31Cvmt9S31OcwFzRHP3xfwOcW+c4l5q4t4r2l7t4t6u2rvgviORSCQSEXMBQ/bS+sH2wn0AAAAASUVORK5CYII=">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <h1><b>DI</b> Engineering Hub</h1>
+    <nav id="nav" aria-label="Main">
+      <a href="#machining"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3H16V11L12 21L8 11ZM8 7L16 10M8 11L14 14"/></svg>Machining</a>
+      <a href="#cad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4V20H20ZM8 13V16H11"/></svg>CAD</a>
+      <a href="#materials"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3L20 7V17L12 21L4 17V7ZM4 7L12 11L20 7M12 11V21"/></svg>Materials</a>
+      <a href="#fasteners"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5ZM16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12"/></svg>Fasteners</a>
+      <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6L5 8L8 4M11 6H21M3 13L5 15L8 11M11 13H21M11 20H21M4 20H7"/></svg>Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== 1. MACHINING ==================== -->
+<div class="tab" id="machining">
+
+  <section class="tool" id="tapping" data-short="Tapping">
+    <h2>Tapping drills and clearance holes</h2>
+    <p>Sizes in mm. The thread column is the engagement each drill actually gives; about 75% suits most work.</p>
+    <div class="row">
+      <label>Search size, pitch or drill<input type="search" id="th-q" placeholder="M8, 1.25 or 6.8" autocomplete="off"></label>
+      <label>Thread type
+        <select id="th-type"><option value="">All threads</option><option value="coarse">Metric coarse</option><option value="fine">Metric fine</option><option value="bsp">BSP parallel (G)</option></select></label>
+    </div>
+    <div class="scroll tall" id="th-table"></div>
+    <p class="note">Metric clearance holes follow ISO 273. BSP has no equivalent standard, so those are practical workshop sizes.</p>
+  </section>
+
+  <section class="tool" id="heads" data-short="Countersink">
+    <h2>Countersinks and counterbores</h2>
+    <p>Head and recess sizes in mm. Clearance is the ISO 273 medium hole.</p>
+    <div class="row"><label>Screw type<select id="hd-type"></select></label></div>
+    <div class="scroll" id="hd-table"></div>
+    <p class="note" id="hd-note"></p>
+  </section>
+
+  <section class="tool" id="rpm" data-short="Speeds & feeds">
+    <h2>Lathe and mill speeds and feeds</h2>
+    <p>Starting points for a rigid setup. Reduce for long overhang, light machines or interrupted cuts.</p>
+    <div class="calc">
+      <div class="panel fields">
+        <label class="wide">Material<select id="rp-mat"></select></label>
+        <label>Operation<select id="rp-op"><option value="turn">Turning</option><option value="mill">Milling</option><option value="drill">Drilling</option></select></label>
+        <label>Tool<select id="rp-tool"><option value="hss">HSS</option><option value="carbide">Carbide</option></select></label>
+        <label><span id="rp-dlabel">Work diameter (mm)</span><input type="number" inputmode="decimal" step="any" min="0" id="rp-d" value="25"></label>
+        <label>Machine max RPM<input type="number" inputmode="numeric" step="any" min="0" id="rp-max" value="3000"></label>
+        <label id="rp-zwrap">Number of flutes<input type="number" inputmode="numeric" min="1" id="rp-z" value="4"></label>
+      </div>
+      <div class="panel out" id="rp-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="tool" id="finish" data-short="Surface finish">
+    <h2>Surface finish estimator</h2>
+    <p>Theoretical turned finish from tool geometry alone. Expect real parts to be rougher, often by 1.5 to 2 times.</p>
+    <div class="calc">
+      <div class="panel fields">
+        <label>Nose radius (mm)<input type="number" inputmode="decimal" step="any" min="0" id="sf-r" value="0.4"></label>
+        <label>Feed (mm/rev)<input type="number" inputmode="decimal" step="any" min="0" id="sf-f" value="0.1"></label>
+      </div>
+      <div class="panel out" id="sf-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="tool" id="fits" data-short="Fits">
+    <h2>ISO fits and tolerances</h2>
+    <p>Hole-basis limits to ISO 286, for nominal sizes up to 120 mm.</p>
+    <div class="calc">
+      <div class="panel fields">
+        <label>Nominal size (mm)<input type="number" inputmode="decimal" step="any" min="0" max="120" id="ft-d" value="25"></label>
+        <label>Fit<select id="ft-fit"></select></label>
+      </div>
+      <div class="panel out" id="ft-out" aria-live="polite"></div>
+    </div>
+    <div class="scroll" id="ft-table"></div>
+  </section>
+</div>
+
+<!-- ==================== 2. CAD & SOLVERS ==================== -->
+<div class="tab" id="cad">
+
+  <section class="tool" id="triangle" data-short="Triangle & taper">
+    <h2>Right-angle triangle and taper solver</h2>
+    <p>Enter any two values, including at least one side.</p>
+    <div class="calc">
+      <div class="panel">
+        <svg class="figure" viewBox="0 0 320 170" role="img" aria-label="Right-angle triangle with angle A at the lower left, adjacent side along the bottom, opposite side vertical">
+          <path d="M40 135H270V25Z" fill="#1f3a2e" stroke="#c5a059" stroke-width="2"/>
+          <path d="M258 135V123H270M85 135A45 45 0 0 0 80 116" fill="none" stroke="#9aaaa2" stroke-width="1.5"/>
+          <text x="92" y="129">A</text><text x="130" y="154">adjacent</text><text x="278" y="85">opp</text><text x="85" y="72">hypotenuse</text>
+        </svg>
+        <div class="fields" id="tr-in">
+          <label>Angle A (°)<input type="number" inputmode="decimal" step="any" min="0" id="tr-a"></label>
+          <label>Opposite (mm)<input type="number" inputmode="decimal" step="any" min="0" id="tr-o" value="30"></label>
+          <label>Adjacent (mm)<input type="number" inputmode="decimal" step="any" min="0" id="tr-j" value="40"></label>
+          <label>Hypotenuse (mm)<input type="number" inputmode="decimal" step="any" min="0" id="tr-h"></label>
+          <button type="button" class="wide" id="tr-clear">Clear values</button>
+        </div>
+      </div>
+      <div class="panel out" id="tr-out" aria-live="polite"></div>
+    </div>
+    <p class="note">For a turned taper, angle A is the half angle you set on the compound slide. Taper on diameter is twice the slope of one side.</p>
+  </section>
+
+  <section class="tool" id="sine" data-short="Sine bar">
+    <h2>Sine bar and slip gauges</h2>
+    <p>Stack height for the angle you need, plus a combination from a standard 88-piece metric set.</p>
+    <div class="calc">
+      <div class="panel fields">
+        <label>Degrees<input type="number" inputmode="decimal" step="any" min="0" id="sb-d" value="30"></label>
+        <label>Minutes<input type="number" inputmode="decimal" step="any" min="0" id="sb-m" value="0"></label>
+        <label>Seconds<input type="number" inputmode="decimal" step="any" min="0" id="sb-s" value="0"></label>
+        <label>Bar length<select id="sb-l"><option value="100">100 mm</option><option value="200">200 mm</option><option value="127">5 inch</option></select></label>
+      </div>
+      <div class="panel out" id="sb-out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="tool" id="pcd" data-short="Bolt circle">
+    <h2>Bolt circle coordinates</h2>
+    <p>Origin at the circle centre. Angles run anticlockwise from the X axis (3 o'clock).</p>
+    <div class="calc">
+      <div class="panel fields">
+        <label>PCD (mm)<input type="number" inputmode="decimal" step="any" min="0" id="pc-d" value="80"></label>
+        <label>Number of holes<input type="number" inputmode="numeric" min="1" max="100" id="pc-n" value="6"></label>
+        <label>Start angle (°)<input type="number" step="any" id="pc-a" value="0"></label>
+        <label>Hole size (mm)<input type="number" inputmode="decimal" step="any" min="0" id="pc-h" value="9"></label>
+      </div>
+      <div class="panel" id="pc-svg"></div>
+    </div>
+    <div id="pc-out"></div>
+  </section>
+
+  <section class="tool" id="bend" data-short="Sheet bend">
+    <h2>Sheet metal bend allowance</h2>
+    <p>Flat length for one bend. Measure flanges on the outside, up to the sharp corner where the outer faces would meet.</p>
+    <div class="calc">
+      <div class="panel fields">
+        <label>Material preset<select id="bd-mat"></select></label>
+        <label>K-factor<input type="number" inputmode="decimal" step="any" min="0" max="0.5" id="bd-k"></label>
+        <label>Thickness (mm)<input type="number" inputmode="decimal" step="any" min="0" id="bd-t" value="2"></label>
+        <label>Inside radius (mm)<input type="number" inputmode="decimal" step="any" min="0" id="bd-r" value="2"></label>
+        <label>Flange 1 (mm)<input type="number" inputmode="decimal" step="any" min="0" id="bd-l1" value="50"></label>
+        <label>Flange 2 (mm)<input type="number" inputmode="decimal" step="any" min="0" id="bd-l2" value="50"></label>
+        <label class="wide">Bend angle (° bent from flat, 90 = right angle)<input type="number" inputmode="decimal" step="any" min="0" id="bd-a" value="90"></label>
+      </div>
+      <div class="panel out" id="bd-out" aria-live="polite"></div>
+    </div>
+    <p class="note">K-factor varies with tooling and grain direction. Bend a test strip before cutting a batch.</p>
+  </section>
+
+  <section class="tool" id="gdt" data-short="GD&T">
+    <h2>GD&amp;T quick reference</h2>
+    <p>The 14 geometric characteristics: what each one controls and how to check it.</p>
+    <div class="cards" id="gd-cards"></div>
+  </section>
+</div>
+
+<!-- ==================== 3. MATERIALS & 3D PRINTING ==================== -->
+<div class="tab" id="materials">
+
+  <section class="tool" id="database" data-short="Database">
+    <h2>Material database</h2>
+    <p>Typical values. Use the mill certificate or manufacturer's data sheet for design work.</p>
+    <div class="row">
+      <label>Search name or use<input type="search" id="mt-q" placeholder="stainless, outdoor, bushes" autocomplete="off"></label>
+      <label>Group<select id="mt-type"><option value="">All materials</option><option value="metal">Engineering metals</option><option value="filament">Bambu Lab filaments</option></select></label>
+      <button type="button" id="mt-toggle" aria-pressed="false"></button>
+      <button type="button" id="mt-clear">Clear ticks</button>
+    </div>
+    <div id="mt-out"></div>
+  </section>
+
+  <section class="tool" id="inserts" data-short="Inserts & pins">
+    <h2>Heat-set inserts and dowel pins</h2>
+    <p>Starting sizes in mm for a 0.4 mm nozzle. Insert makers differ, so print a test piece with your own inserts first.</p>
+    <h3 class="note">Brass heat-set inserts</h3>
+    <div class="scroll" id="in-table"></div>
+    <p class="note">Use at least 4 walls around the hole. Set the iron near the filament's nozzle temperature, press slowly to about 0.2 mm proud, then flatten with a cold steel block.</p>
+    <h3 class="note">Steel dowel pins (m6)</h3>
+    <div class="scroll" id="dw-table"></div>
+    <p class="note">FDM holes usually print 0.1 to 0.2 mm undersize, which these CAD sizes allow for. Ream when location is critical.</p>
+  </section>
+
+  <section class="tool" id="cost" data-short="Print cost">
+    <h2>Print cost estimator</h2>
+    <p>Change the power and wear figures to match your printer and tariff.</p>
+    <div class="calc">
+      <div class="panel fields">
+        <label>Part weight (g)<input type="number" inputmode="decimal" step="any" min="0" id="co-g" value="85"></label>
+        <label>Spool price (£/kg)<input type="number" inputmode="decimal" step="any" min="0" id="co-p" value="20"></label>
+        <label>Print time (hrs)<input type="number" inputmode="decimal" step="any" min="0" id="co-h" value="4"></label>
+        <label>Average power (W)<input type="number" inputmode="decimal" step="any" min="0" id="co-w" value="120"></label>
+        <label>Electricity (£/kWh)<input type="number" inputmode="decimal" step="any" min="0" id="co-e" value="0.27"></label>
+        <label>Machine wear (£/hr)<input type="number" inputmode="decimal" step="any" min="0" id="co-m" value="0"></label>
+      </div>
+      <div class="panel out" id="co-out" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== 4. FASTENERS & CONVERTERS ==================== -->
+<div class="tab" id="fasteners">
+
+  <section class="tool" id="torque" data-short="Strength & torque">
+    <h2>Fastener strength and torque</h2>
+    <p>Coarse threads. Torque = K × diameter × preload, so the result is only as good as your friction estimate.</p>
+    <div class="calc">
+      <div class="panel fields">
+        <label>Grade<select id="tq-g"></select></label>
+        <label>Size<select id="tq-s"></select></label>
+        <label>K dry<input type="number" inputmode="decimal" step="any" min="0" id="tq-kd" value="0.2"></label>
+        <label>K lubricated<input type="number" inputmode="decimal" step="any" min="0" id="tq-kl" value="0.15"></label>
+        <label class="wide">Preload (% of proof load)<input type="number" inputmode="decimal" step="any" min="0" max="100" id="tq-p" value="75"></label>
+      </div>
+      <div class="panel out" id="tq-out" aria-live="polite"></div>
+    </div>
+    <div class="scroll" id="tq-table"></div>
+    <p class="note">Shear is the ultimate load in single shear through the threads (0.6 × tensile strength × stress area), with no safety factor. For safety-critical joints, use the manufacturer's figures.</p>
+  </section>
+
+  <section class="tool" id="convert" data-short="Converters">
+    <h2>Unit converters</h2>
+    <p>Type in either box.</p>
+    <div class="cards" id="cv-cards"></div>
+  </section>
+</div>
+
+<!-- ==================== 5. PROJECTS ==================== -->
+<div class="tab" id="projects">
+  <section class="tool" id="board">
+    <div class="row" style="margin-top:20px">
+      <h2 style="flex:1 1 100%">Projects</h2>
+      <button type="button" class="primary" id="pj-new">New project</button>
+      <button type="button" id="pj-export">Export JSON</button>
+      <button type="button" id="pj-import">Import JSON</button>
+      <input type="file" id="pj-file" accept=".json,application/json" hidden>
+    </div>
+    <p id="pj-msg" role="status">Saved in this browser only. Export a copy to back up or move to another device.</p>
+    <div class="cards" id="pj-cards"></div>
+  </section>
+</div>
+
+<noscript><p>This app needs JavaScript turned on.</p></noscript>
+</main>
+
+<footer>Reference values are typical starting points. Check critical dimensions and loads against the current standard or the manufacturer's data.</footer>
+</body>
+</html>
